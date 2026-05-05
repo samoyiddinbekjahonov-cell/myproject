@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sifatli IT Kurslari | Landing Page</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --secondary: #7c3aed;
+      --accent: #22c55e;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --border: rgba(148, 163, 184, 0.2);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --container: 1180px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #f4f7fb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      font-weight: 800;
+      text-align: center;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      max-width: 760px;
+      margin: 0 auto 50px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 12px 25px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 15, 35, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    .logo span {
+      color: #93c5fd;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.86);
+      font-size: 15px;
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-cta {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.25);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.12), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.08), transparent 26%),
+        linear-gradient(135deg, #2563eb 0%, #4f46e5 45%, #7c3aed 100%);
+      color: #fff;
+      padding: 90px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.05;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.9);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      font-size: 14px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 28px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-screen-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+    }
+
+    .dot:nth-child(1) { background: #f87171; }
+    .dot:nth-child(2) { background: #fbbf24; }
+    .dot:nth-child(3) { background: #4ade80; }
+
+    .hero-screen-body {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .code-box,
+    .mentor-box,
+    .project-box {
+      background: rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .code-line {
+      height: 10px;
+      background: rgba(255,255,255,0.75);
+      margin-bottom: 10px;
+      border-radius: 999px;
+    }
+
+    .code-line.small { width: 42%; }
+    .code-line.medium { width: 68%; }
+    .code-line.large { width: 88%; }
+
+    .mentor-box strong,
+    .project-box strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .mentor-box p,
+    .project-box p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* PROBLEM / SOLUTION / CARDS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(124, 58, 237, 0.12));
+      color: var(--primary);
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .problem .card {
+      border-top: 4px solid #ef4444;
+    }
+
+    .solution .card {
+      border-top: 4px solid #22c55e;
+    }
+
+    /* COURSE SECTION */
+    .course-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .course-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .course-item {
+      background: #fff;
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .course-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .course-item strong {
+      font-size: 19px;
+      color: var(--dark);
+    }
+
+    .info-panel {
+      background: linear-gradient(180deg, #ffffff, #eef2ff);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-panel h3 {
+      font-size: 28px;
+      margin-bottom: 18px;
+      color: var(--dark);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-list li {
+      list-style: none;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(79, 70, 229, 0.06);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* FEATURES */
+    .feature-card {
+      text-align: center;
+      padding: 28px 22px;
+      background: #fff;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card .icon {
+      margin-inline: auto;
+    }
+
+    .feature-card h4 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* STEPS */
+    .steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .step {
+      position: relative;
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .step-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      margin-bottom: 18px;
+    }
+
+    .step h4 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* TESTIMONIALS */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .quote {
+      font-size: 48px;
+      line-height: 1;
+      color: rgba(79, 70, 229, 0.18);
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-weight: 900;
+    }
+
+    .testimonial p {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .student {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .student small {
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* OFFER */
+    .offer-box {
+      background: linear-gradient(135deg, #0f172a, #312e81 55%, #7c3aed);
+      color: #fff;
+      border-radius: 32px;
+      padding: 48px;
+      box-shadow: 0 25px 60px rgba(49, 46, 129, 0.35);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .offer-box h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .offer-box p {
+      color: rgba(255,255,255,0.86);
+      margin-bottom: 24px;
+      font-size: 17px;
+    }
+
+    .offer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .offer-tags span {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .offer-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 26px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+    }
+
+    .offer-card .discount {
+      font-size: 56px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .offer-card ul {
+      display: grid;
+      gap: 12px;
+      margin: 20px 0 26px;
+      padding-left: 0;
+    }
+
+    .offer-card li {
+      list-style: none;
+      background: rgba(255,255,255,0.08);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+
+    /* CTA */
+    .cta-box {
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cta-content {
+      padding: 48px;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    }
+
+    .cta-content h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      margin-bottom: 14px;
+      color: var(--dark);
+    }
+
+    .cta-content p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .contact-info div {
+      background: rgba(79, 70, 229, 0.06);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .form-box {
+      padding: 48px;
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .form-box h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .form-box p {
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+
+    .form-box button {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .form-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.62);
+      text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .course-layout,
+      .offer-box,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+
+      .grid-3,
+      .grid-4,
+      .steps,
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .offer-box,
+      .cta-content,
+      .form-box {
+        padding: 30px;
+      }
+
+      .card,
+      .step,
+      .testimonial,
+      .feature-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">IT<span>Academy</span></a>
+
+      <nav class="nav-links">
+        <a href="#muammo">Muammo</a>
+        <a href="#yechim">Yechim</a>
+        <a href="#kurslar">Kurslar</a>
+        <a href="#afzalliklar">Afzalliklar</a>
+        <a href="#fikrlar">Fikrlar</a>
+        <a href="#kontakt">Bog‘lanish</a>
+      </nav>
+
+      <a href="#kontakt" class="nav-cta">Ro‘yxatdan o‘tish</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">🚀 IT sohasiga 0 dan kirish uchun eng qulay boshlanish</div>
+        <h1>0 dan IT kasbini o‘rganing va daromad topishni boshlang</h1>
+        <p>
+          Amaliy darslar, mentor yordami va real loyihalar bilan IT sohasiga kiring.
+          Qisqa muddatda kuchli ko‘nikma oling, portfolio yarating va ish topishga yaqinlashing.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#kontakt" class="btn btn-primary">Bepul konsultatsiya olish</a>
+          <a href="#kurslar" class="btn btn-outline">Kurslarni ko‘rish</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong>3–6 oy</strong>
+            <span>Kurs davomiyligi</span>
+          </div>
+          <div class="stat-card">
+            <strong>100%</strong>
+            <span>Amaliy mashg‘ulotlar</span>
+          </div>
+          <div class="stat-card">
+            <strong>Real</strong>
+            <span>Loyihalar va portfolio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-screen-top">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+
+          <div class="hero-screen-body">
+            <div class="code-box">
+              <div class="code-line large"></div>
+              <div class="code-line medium"></div>
+              <div class="code-line large"></div>
+              <div class="code-line small"></div>
+            </div>
+
+            <div class="mentor-box">
+              <strong>👨‍🏫 Kuchli mentorlar</strong>
+              <p>Har bir bosqichda sizga yo‘l-yo‘riq beradigan tajribali ustozlar.</p>
+            </div>
+
+            <div class="project-box">
+              <strong>💼 Real loyihalar</strong>
+              <p>Portfolio uchun haqiqiy vazifalar va ishga tayyor ko‘nikmalar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="muammo" class="section problem">
+    <div class="container">
+      <h2 class="section-title">Siz ham shu muammolarga duch kelyapsizmi?</h2>
+      <p class="section-subtitle">
+        Ko‘pchilik ITga kirishni xohlaydi, lekin noto‘g‘ri yo‘nalish, amaliyotsiz darslar va kuchsiz mentorlar sabab natijaga erisha olmaydi.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">❓</div>
+          <h3>Qayerdan boshlashni bilmaysiz</h3>
+          <p>IT sohasi juda keng. To‘g‘ri yo‘nalishni tanlash ko‘pchilik uchun eng katta muammo.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>Nazariya ko‘p, amaliyot kam</h3>
+          <p>Faqat videolar yoki kitob bilan o‘qish real natija bermaydi, amaliy tajriba kerak.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🧑‍🏫</div>
+          <h3>Sifatli mentor topish qiyin</h3>
+          <p>To‘g‘ri feedback va yo‘nalish beradigan ustoz bo‘lmasa, rivojlanish sekinlashadi.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💼</div>
+          <h3>Ish topish masalasi qiyin</h3>
+          <p>Kurs tugagandan keyin portfolio bo‘lmasa yoki tajriba yetishmasa, ishga kirish qiyin bo‘ladi.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">⏳</div>
+          <h3>Vaqt yo‘qotishdan qo‘rqasiz</h3>
+          <p>Noto‘g‘ri kurs tanlansa, oylar davomida o‘qib ham natija ko‘rinmasligi mumkin.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💸</div>
+          <h3>Pul behuda ketishidan xavotir</h3>
+          <p>Sifat bermaydigan ta’lim uchun to‘lov qilish har kimni o‘ylantiradi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="yechim" class="section solution">
+    <div class="container">
+      <h2 class="section-title">Bizning kurslar bu muammolarni hal qiladi</h2>
+      <p class="section-subtitle">
+        Sizga oddiy dars emas, balki natijaga olib boradigan tizimli o‘quv jarayonini taklif qilamiz.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">🛤️</div>
+          <h3>Bosqichma-bosqich dastur</h3>
+          <p>Har bir modul ketma-ket tuzilgan bo‘lib, boshlang‘ich darajadan amaliy natijagacha olib boradi.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💻</div>
+          <h3>100% amaliy mashg‘ulotlar</h3>
+          <p>Nazariya bilan cheklanmaymiz. Har bir mavzu topshiriq va amaliyot bilan mustahkamlanadi.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Tajribali mentorlar</h3>
+          <p>Har bir studentga kuchli feedback, yo‘nalish va individual yondashuv beriladi.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🧩</div>
+          <h3>Real loyihalar</h3>
+          <p>Portfolio uchun ish beruvchilar oldida ko‘rsatish mumkin bo‘lgan amaliy loyihalar tayyorlanadi.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📁</div>
+          <h3>Portfolio yaratish</h3>
+          <p>Faqat bilim emas, balki ishga kirishda kerak bo‘ladigan tayyor portfolio ham bo‘ladi.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>Ish topishga yordam</h3>
+          <p>CV, portfolio va yo‘nalish bo‘yicha tavsiyalar bilan ish bozoriga chiqishingizga yordam beramiz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kurslar" class="section">
+    <div class="container">
+      <h2 class="section-title">Kurslar haqida batafsil</h2>
+      <p class="section-subtitle">
+        Bozor talabiga mos zamonaviy yo‘nalishlar, qulay format va kuchli natijaga yo‘naltirilgan darslar.
+      </p>
+
+      <div class="course-layout">
+        <div class="course-list">
+          <div class="course-item">
+            <div>
+              <strong>Frontend Development</strong>
+              <span>HTML, CSS, JavaScript, React va amaliy UI loyihalar</span>
+            </div>
+            <div>🌐</div>
+          </div>
+
+          <div class="course-item">
+            <div>
+              <strong>Backend Development</strong>
+              <span>Server, API, database va real tizimlar bilan ishlash</span>
+            </div>
+            <div>⚙️</div>
+          </div>
+
+          <div class="course-item">
+            <div>
+              <strong>Mobile Development</strong>
+              <span>Android / iOS ilovalar va zamonaviy mobil yechimlar</span>
+            </div>
+            <div>📱</div>
+          </div>
+
+          <div class="course-item">
+            <div>
+              <strong>UI/UX Design</strong>
+              <span>Interfeys dizayni, foydalanuvchi tajribasi va prototiplash</span>
+            </div>
+            <div>🎨</div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Kurs tafsilotlari</h3>
+          <ul class="info-list">
+            <li>⏱ Davomiyligi: 3–6 oy</li>
+            <li>🌍 Format: Online va Offline</li>
+            <li>🎥 Darslar: Video + Live sessiyalar</li>
+            <li>📜 Kurs yakunida sertifikat</li>
+            <li>🧑‍💻 Portfolio uchun real loyihalar</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-primary">Bepul konsultatsiya olish</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="afzalliklar" class="section">
+    <div class="container">
+      <h2 class="section-title">Nega aynan bizni tanlashadi?</h2>
+      <p class="section-subtitle">
+        Bizning maqsadimiz faqat kurs o‘tish emas, balki sizni real natijaga olib chiqish.
+      </p>
+
+      <div class="grid-4">
+        <div class="feature-card">
+          <div class="icon">👨‍🏫</div>
+          <h4>Tajribali mentorlar</h4>
+          <p>Soha ichida ishlab kelayotgan mutaxassislar bilan o‘rganasiz.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🧪</div>
+          <h4>Real loyihalar</h4>
+          <p>O‘rganilgan bilim darhol amaliy loyiha orqali mustahkamlanadi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">👥</div>
+          <h4>Kichik guruhlar</h4>
+          <p>Har bir studentga ko‘proq e’tibor va sifatli feedback beriladi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🎯</div>
+          <h4>Individual yondashuv</h4>
+          <p>Sizning darajangiz va maqsadingizga qarab yo‘nalish beriladi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">💼</div>
+          <h4>Ishga joylashishda yordam</h4>
+          <p>Portfolio, CV va intervyu bo‘yicha amaliy yo‘nalishlar beriladi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">📈</div>
+          <h4>Natijaga yo‘naltirilgan tizim</h4>
+          <p>Har bir bosqichda o‘sish kuzatilib, siz real darajaga olib chiqilasiz.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🕒</div>
+          <h4>Qulay format</h4>
+          <p>Online va offline shaklda o‘qish imkoniyati bilan vaqtni boshqarish oson.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🏆</div>
+          <h4>Sertifikat va portfolio</h4>
+          <p>O‘qishni tugatgandan so‘ng natijangizni ko‘rsatadigan materiallar tayyor bo‘ladi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Qanday ishlaydi?</h2>
+      <p class="section-subtitle">
+        Boshlash juda oson. Siz faqat birinchi qadamni tashlaysiz, qolganida biz siz bilan birgamiz.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>Ro‘yxatdan o‘tasiz</h4>
+          <p>Forma to‘ldirasiz yoki bepul konsultatsiya olib, o‘qishni boshlashga qaror qilasiz.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>Darajangiz aniqlanadi</h4>
+          <p>Sizga mos yo‘nalish tanlanadi va individual boshlanish nuqtasi belgilanadi.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>Kurs boshlanadi</h4>
+          <p>Live darslar, topshiriqlar, mentor feedback va amaliy mashg‘ulotlar boshlanadi.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <h4>Portfolio va ish</h4>
+          <p>Loyihalar tayyorlaysiz, portfolio yig‘asiz va ish topish bosqichiga chiqasiz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fikrlar" class="section">
+    <div class="container">
+      <h2 class="section-title">Studentlarimiz fikrlari</h2>
+      <p class="section-subtitle">
+        Real natijalar va samimiy fikrlar ishonchni yanada oshiradi.
+      </p>
+
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="quote">“</div>
+          <p>3 oyda frontend o‘rganib, o‘zimning ilk ish joyimga kirdim. Darslar juda amaliy bo‘ldi.</p>
+          <div class="student">
+            <div class="avatar">A</div>
+            <div>
+              <strong>Azizbek</strong>
+              <small>Frontend student</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="quote">“</div>
+          <p>Mentorlar juda kuchli. Har bir savolimga aniq javob oldim va chalkash joylarim tez hal bo‘ldi.</p>
+          <div class="student">
+            <div class="avatar">M</div>
+            <div>
+              <strong>Madina</strong>
+              <small>UI/UX student</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="quote">“</div>
+          <p>Amaliy darslar va real loyihalar sabab portfolio tayyor bo‘ldi. Bu menga juda katta yordam berdi.</p>
+          <div class="student">
+            <div class="avatar">J</div>
+            <div>
+              <strong>Javohir</strong>
+              <small>Backend student</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="offer-box">
+        <div>
+          <h2>Maxsus taklif: hozir boshlang va chegirmaga ega bo‘ling</h2>
+          <p>
+            Bugun ro‘yxatdan o‘tsangiz, kursga kirish uchun maxsus imkoniyatlardan foydalanishingiz mumkin.
+            O‘rinlar soni cheklangan.
+          </p>
+
+          <div class="offer-tags">
+            <span>-30% chegirma</span>
+            <span>Birinchi dars bepul</span>
+            <span>Faqat 50 ta o‘rin</span>
+            <span>Bonus: bepul konsultatsiya</span>
+          </div>
+        </div>
+
+        <div class="offer-card">
+          <div class="discount">-30%</div>
+          <strong>Chegirma faqat cheklangan muddat uchun</strong>
+          <ul>
+            <li>✅ Birinchi dars bepul</li>
+            <li>✅ Boshlanish uchun konsultatsiya</li>
+            <li>✅ Tezkor javob kafolati</li>
+            <li>✅ Joylar soni: 50 ta</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-primary">Hoziroq ro‘yxatdan o‘ting</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-content">
+          <h2>Kelajagingizni bugundan boshlang</h2>
+          <p>
+            IT kasbini noldan o‘rganish, portfolio yaratish va daromadli ishga chiqish uchun
+            hoziroq ro‘yxatdan o‘ting.
+          </p>
+
+          <a href="#form" class="btn btn-primary">Hoziroq ro‘yxatdan o‘ting</a>
+
+          <div class="contact-info">
+            <div>📞 Telefon: +998 88 870 29 07</div>
+            <div>⚡ Tezkor javob kafolati</div>
+            <div>📍 Online va Offline format mavjud</div>
+          </div>
+        </div>
+
+        <div class="form-box" id="form">
+          <h3>Bepul konsultatsiya oling</h3>
+          <p>Ismingiz va telefon raqamingizni qoldiring, tez orada siz bilan bog‘lanamiz.</p>
+
+          <form>
+            <div class="form-group">
+              <input type="text" placeholder="Ismingiz" required />
+            </div>
+
+            <div class="form-group">
+              <input type="tel" placeholder="Telefon raqamingiz" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">So‘rov yuborish</button>
+          </form>
+
+          <div class="form-note">
+            Ma’lumotlaringiz xavfsiz saqlanadi va uchinchi tomonlarga berilmaydi.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 IT Academy. Barcha huquqlar himoyalangan. jakhonow
+    </div>
+  </footer>
+
+</body>
+</html>
