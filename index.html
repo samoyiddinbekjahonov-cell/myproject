@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUXE — Premium Laptop Catalog</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            color: #fff;
+            background: #050506;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           BACKGROUND
+        ===================================================== */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(112, 77, 255, .20),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 15%,
+                    rgba(0, 200, 255, .12),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 50% 100%,
+                    rgba(255, 0, 166, .10),
+                    transparent 35%
+                ),
+
+                #050506;
+        }
+
+        .orb {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+
+            border-radius: 50%;
+
+            filter: blur(120px);
+
+            opacity: .16;
+
+            pointer-events: none;
+
+            z-index: -5;
+        }
+
+        .orb.one {
+            background: #7048ff;
+            left: -250px;
+            top: 20%;
+        }
+
+        .orb.two {
+            background: #00c8ff;
+            right: -250px;
+            top: 50%;
+        }
+
+        .orb.three {
+            background: #ff2bb5;
+            left: 35%;
+            bottom: -350px;
+        }
+
+
+        /* =====================================================
+           GLASS
+        ===================================================== */
+
+        .glass {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.10),
+                    rgba(255,255,255,.035)
+                );
+
+            border: 1px solid rgba(255,255,255,.13);
+
+            box-shadow:
+                0 30px 100px rgba(0,0,0,.35),
+                inset 0 1px 1px rgba(255,255,255,.12);
+
+            backdrop-filter: blur(25px) saturate(160%);
+            -webkit-backdrop-filter: blur(25px) saturate(160%);
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            position: fixed;
+
+            top: 20px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: min(1250px, calc(100% - 30px));
+
+            height: 72px;
+
+            border-radius: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 25px;
+
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: 5px;
+            font-size: 17px;
+        }
+
+        .logo span {
+            color: #a893ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,.6);
+
+            font-size: 13px;
+
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .favorites-counter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: rgba(255,255,255,.7);
+
+            font-size: 13px;
+        }
+
+        .heart {
+            color: #ff5d9b;
+            font-size: 17px;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 100vh;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding:
+                180px 25px
+                90px;
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr
+                .9fr;
+
+            gap: 50px;
+
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: #a998ff;
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+
+            font-weight: 700;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+
+            font-size: clamp(60px, 8vw, 110px);
+
+            line-height: .9;
+
+            letter-spacing: -5px;
+
+            margin-bottom: 30px;
+        }
+
+        .hero h1 span {
+            color: #a998ff;
+        }
+
+        .hero-text {
+            max-width: 550px;
+
+            color: rgba(255,255,255,.50);
+
+            line-height: 1.8;
+
+            font-size: 15px;
+
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            border-radius: 100px;
+
+            padding: 15px 22px;
+
+            transition: .35s;
+        }
+
+        .primary-btn {
+            border: 1px solid rgba(255,255,255,.2);
+
+            background: white;
+
+            color: black;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 15px 50px rgba(255,255,255,.15);
+        }
+
+        .secondary-btn {
+            color: white;
+
+            background: rgba(255,255,255,.06);
+
+            border: 1px solid rgba(255,255,255,.13);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+
+        /* HERO LAPTOP */
+
+        .hero-laptop {
+            height: 420px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .hero-glow {
+            position: absolute;
+
+            width: 330px;
+            height: 330px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(138,111,255,.45),
+                    transparent 65%
+                );
+
+            filter: blur(20px);
+        }
+
+        .laptop-visual {
+            width: 390px;
+
+            position: relative;
+
+            z-index: 2;
+
+            animation: floating 5s ease-in-out infinite;
+
+            filter:
+                drop-shadow(
+                    0 35px 35px rgba(0,0,0,.6)
+                );
+        }
+
+        @keyframes floating {
+
+            0%, 100% {
+                transform:
+                    translateY(0)
+                    rotate(-2deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-18px)
+                    rotate(1deg);
+            }
+
+        }
+
+
+        /* =====================================================
+           CATALOG
+        ===================================================== */
+
+        .catalog {
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 100px 25px;
+        }
+
+        .section-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 30px;
+
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: "Playfair Display", serif;
+
+            font-size: clamp(42px, 5vw, 65px);
+
+            line-height: 1;
+        }
+
+        .section-title span {
+            color: #a998ff;
+        }
+
+        .section-description {
+            max-width: 350px;
+
+            color: rgba(255,255,255,.45);
+
+            line-height: 1.7;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        .control-panel {
+            padding: 12px;
+
+            border-radius: 22px;
+
+            margin-bottom: 30px;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr
+                auto
+                auto;
+
+            gap: 10px;
+        }
+
+        .search {
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 18px;
+
+            gap: 10px;
+
+            border-radius: 14px;
+
+            background: rgba(255,255,255,.045);
+
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .search-icon {
+            opacity: .5;
+        }
+
+        .search input {
+            width: 100%;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 13px;
+        }
+
+        .search input::placeholder {
+            color: rgba(255,255,255,.3);
+        }
+
+        .control-panel select {
+            min-width: 150px;
+
+            border: 1px solid rgba(255,255,255,.09);
+
+            background: rgba(255,255,255,.05);
+
+            color: white;
+
+            border-radius: 14px;
+
+            padding: 0 15px;
+
+            outline: none;
+        }
+
+        .control-panel select option {
+            background: #151518;
+        }
+
+
+        /* =====================================================
+           BRAND FILTERS
+        ===================================================== */
+
+        .brands {
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 35px;
+        }
+
+        .brand-btn {
+            border: 1px solid rgba(255,255,255,.1);
+
+            background: rgba(255,255,255,.04);
+
+            color: rgba(255,255,255,.55);
+
+            padding: 9px 15px;
+
+            border-radius: 100px;
+
+            transition: .3s;
+        }
+
+        .brand-btn:hover,
+        .brand-btn.active {
+            color: white;
+
+            background: rgba(255,255,255,.12);
+
+            border-color:
+                rgba(255,255,255,.22);
+        }
+
+
+        /* =====================================================
+           LAPTOP CARDS
+        ===================================================== */
+
+        .products {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .product {
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.085),
+                    rgba(255,255,255,.025)
+                );
+
+            border: 1px solid rgba(255,255,255,.10);
+
+            transition:
+                .5s transform,
+                .5s border,
+                .5s box-shadow;
+        }
+
+        .product:hover {
+            transform: translateY(-9px);
+
+            border-color:
+                rgba(255,255,255,.25);
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.45);
+        }
+
+        .product-image {
+            height: 240px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255,255,255,.10),
+                    transparent 65%
+                );
+        }
+
+        .product-image::after {
+            content: "";
+
+            position: absolute;
+
+            width: 170px;
+            height: 30px;
+
+            bottom: 27px;
+
+            border-radius: 50%;
+
+            background: rgba(0,0,0,.5);
+
+            filter: blur(13px);
+        }
+
+        .product-image img {
+            width: 88%;
+            height: 88%;
+
+            object-fit: contain;
+
+            position: relative;
+
+            z-index: 2;
+
+            transition: .5s;
+
+            filter:
+                drop-shadow(
+                    0 25px 20px rgba(0,0,0,.55)
+                );
+        }
+
+        .product:hover .product-image img {
+            transform:
+                scale(1.06)
+                rotate(-1deg);
+        }
+
+        .favorite {
+            position: absolute;
+
+            top: 15px;
+            right: 15px;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(255,255,255,.1);
+
+            background: rgba(0,0,0,.25);
+
+            color: white;
+
+            z-index: 5;
+
+            transition: .3s;
+        }
+
+        .favorite.active {
+            color: #ff609f;
+
+            background:
+                rgba(255,80,150,.12);
+        }
+
+        .product-body {
+            padding: 24px;
+        }
+
+        .product-brand {
+            color: #a998ff;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 21px;
+
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: rgba(255,255,255,.43);
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            min-height: 62px;
+
+            margin-bottom: 18px;
+        }
+
+        .quick-specs {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 7px;
+
+            margin-bottom: 20px;
+        }
+
+        .quick-spec {
+            background:
+                rgba(255,255,255,.045);
+
+            border: 1px solid
+                rgba(255,255,255,.06);
+
+            border-radius: 9px;
+
+            padding: 9px;
+
+            font-size: 10px;
+
+            color: rgba(255,255,255,.65);
+        }
+
+        .quick-spec strong {
+            display: block;
+
+            color: white;
+
+            margin-top: 3px;
+        }
+
+        .product-bottom {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .price {
+            font-weight: 700;
+
+            font-size: 19px;
+        }
+
+        .details {
+            border: 1px solid rgba(255,255,255,.1);
+
+            background: rgba(255,255,255,.06);
+
+            color: white;
+
+            border-radius: 10px;
+
+            padding: 10px 14px;
+
+            transition: .3s;
+        }
+
+        .details:hover {
+            background: white;
+
+            color: black;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty {
+            grid-column: 1 / -1;
+
+            text-align: center;
+
+            padding: 100px 20px;
+
+            color: rgba(255,255,255,.45);
+        }
+
+        .empty h3 {
+            color: white;
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 2000;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 25px;
+
+            background:
+                rgba(0,0,0,.78);
+
+            backdrop-filter: blur(18px);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: min(1050px, 100%);
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            border-radius: 30px;
+
+            position: relative;
+
+            animation: modalIn .35s ease;
+        }
+
+        @keyframes modalIn {
+
+            from {
+                opacity: 0;
+                transform: scale(.95)
+                    translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+                    translateY(0);
+            }
+
+        }
+
+        .close {
+            position: absolute;
+
+            right: 18px;
+            top: 18px;
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(0,0,0,.35);
+
+            color: white;
+
+            border: 1px solid
+                rgba(255,255,255,.15);
+
+            font-size: 22px;
+
+            z-index: 10;
+        }
+
+        .modal-grid {
+            display: grid;
+
+            grid-template-columns:
+                .85fr
+                1.15fr;
+        }
+
+        .modal-image {
+            min-height: 500px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 50px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255,255,255,.10),
+                    transparent 65%
+                );
+        }
+
+        .modal-image img {
+            width: 100%;
+
+            max-height: 430px;
+
+            object-fit: contain;
+
+            filter:
+                drop-shadow(
+                    0 35px 30px rgba(0,0,0,.6)
+                );
+        }
+
+        .modal-info {
+            padding: 55px;
+        }
+
+        .modal-brand {
+            color: #a998ff;
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-family: "Playfair Display", serif;
+
+            font-size: 48px;
+
+            line-height: 1;
+
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            color: rgba(255,255,255,.5);
+
+            line-height: 1.8;
+
+            font-size: 13px;
+
+            margin-bottom: 30px;
+        }
+
+        .spec-list {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+        }
+
+        .spec-item {
+            padding: 14px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255,255,255,.045);
+
+            border: 1px solid
+                rgba(255,255,255,.07);
+        }
+
+        .spec-item span {
+            display: block;
+
+            color: rgba(255,255,255,.35);
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 5px;
+        }
+
+        .spec-item strong {
+            font-size: 12px;
+        }
+
+        .modal-footer {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-top: 30px;
+
+            gap: 15px;
+        }
+
+        .modal-price {
+            font-size: 28px;
+
+            font-weight: 700;
+        }
+
+        .official {
+            text-decoration: none;
+
+            color: black;
+
+            background: white;
+
+            padding: 13px 18px;
+
+            border-radius: 100px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           COMPARE
+        ===================================================== */
+
+        .compare-bar {
+            position: fixed;
+
+            bottom: 20px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%)
+                translateY(150px);
+
+            width: min(700px, calc(100% - 30px));
+
+            padding: 15px 18px;
+
+            border-radius: 20px;
+
+            z-index: 1500;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            transition: .4s;
+        }
+
+        .compare-bar.show {
+            transform:
+                translateX(-50%)
+                translateY(0);
+        }
+
+        .compare-items {
+            display: flex;
+
+            gap: 8px;
+
+            overflow: hidden;
+        }
+
+        .compare-item {
+            background:
+                rgba(255,255,255,.08);
+
+            padding: 9px 12px;
+
+            border-radius: 10px;
+
+            font-size: 10px;
+
+            white-space: nowrap;
+        }
+
+        .compare-button {
+            background: white;
+
+            color: black;
+
+            border: none;
+
+            padding: 11px 15px;
+
+            border-radius: 100px;
+
+            white-space: nowrap;
+
+            font-weight: 600;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           COMPARE MODAL
+        ===================================================== */
+
+        .comparison {
+            width: min(1000px, 100%);
+
+            padding: 35px;
+
+            border-radius: 28px;
+
+            max-height: 90vh;
+
+            overflow: auto;
+        }
+
+        .comparison h2 {
+            font-family:
+                "Playfair Display", serif;
+
+            font-size: 40px;
+
+            margin-bottom: 25px;
+        }
+
+        .comparison-table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            font-size: 12px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.08);
+
+            text-align: left;
+        }
+
+        .comparison-table th {
+            color: #a998ff;
+        }
+
+        .comparison-table td {
+            color: rgba(255,255,255,.65);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding:
+                70px 25px
+                40px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.08);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: rgba(255,255,255,.3);
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width: 1000px) {
+
+            .products {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+            .hero-text {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-laptop {
+                height: 320px;
+            }
+
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-image {
+                min-height: 300px;
+            }
+
+        }
+
+
+        @media(max-width: 650px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 62px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .section-top {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .laptop-visual {
+                width: 300px;
+            }
+
+            .modal-info {
+                padding: 30px;
+            }
+
+            .modal-title {
+                font-size: 38px;
+            }
+
+            .spec-list {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .official {
+                text-align: center;
+            }
+
+            footer {
+                flex-direction: column;
+
+                gap: 15px;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar glass">
+
+        <div class="logo">
+            <span>L</span>UXE
+        </div>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#catalog">Collection</a>
+            <a href="#catalog">Laptops</a>
+        </nav>
+
+        <div class="favorites-counter">
+            <span class="heart">♥</span>
+            <span id="favoriteCount">0</span>
+            Favorites
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="hero" id="home">
+
+        <div>
+
+            <div class="eyebrow">
+                PREMIUM LAPTOP DATABASE
+            </div>
+
+            <h1>
+                Choose
+                <span>better.</span>
+            </h1>
+
+            <p class="hero-text">
+                Explore premium laptops from Apple, ASUS, Dell,
+                Lenovo and HP. Compare technical specifications,
+                discover important features and find the machine
+                that fits your needs.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#catalog"
+                    class="primary-btn"
+                    style="text-decoration:none"
+                >
+                    Explore laptops →
+                </a>
+
+                <button
+                    class="secondary-btn"
+                    onclick="showFavorites()"
+                >
+                    ♥ My favorites
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-laptop">
+
+            <div class="hero-glow"></div>
+
+            <!-- Stylized laptop visual -->
+            <svg
+                class="laptop-visual"
+                viewBox="0 0 700 430"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <defs>
+
+                    <linearGradient
+                        id="screen"
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="1"
+                    >
+                        <stop
+                            offset="0"
+                            stop-color="#b8a8ff"
+                        />
+
+                        <stop
+                            offset=".45"
+                            stop-color="#262040"
+                        />
+
+                        <stop
+                            offset="1"
+                            stop-color="#050507"
+                        />
+                    </linearGradient>
+
+                    <linearGradient
+                        id="metal"
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="1"
+                    >
+                        <stop
+                            offset="0"
+                            stop-color="#eeeeee"
+                        />
+
+                        <stop
+                            offset=".5"
+                            stop-color="#747474"
+                        />
+
+                        <stop
+                            offset="1"
+                            stop-color="#202020"
+                        />
+                    </linearGradient>
+
+                </defs>
+
+
+                <!-- SCREEN -->
+
+                <rect
+                    x="110"
+                    y="35"
+                    width="480"
+                    height="300"
+                    rx="18"
+                    fill="url(#metal)"
+                />
+
+                <rect
+                    x="125"
+                    y="50"
+                    width="450"
+                    height="270"
+                    rx="9"
+                    fill="#050509"
+                />
+
+                <rect
+                    x="125"
+                    y="50"
+                    width="450"
+                    height="270"
+                    rx="9"
+                    fill="url(#screen)"
+                    opacity=".9"
+                />
+
+                <circle
+                    cx="350"
+                    cy="63"
+                    r="3"
+                    fill="#222"
+                />
+
+
+                <!-- BASE -->
+
+                <path
+                    d="
+                        M80 335
+                        H620
+                        L670 370
+                        C680 378
+                        670 390
+                        655 390
+                        H45
+                        C30 390
+                        20 378
+                        30 370
+                        Z
+                    "
+                    fill="url(#metal)"
+                />
+
+                <rect
+                    x="300"
+                    y="350"
+                    width="100"
+                    height="23"
+                    rx="5"
+                    fill="#777"
+                    opacity=".7"
+                />
+
+            </svg>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CATALOG
+    ====================================================== -->
+
+    <section
+        class="catalog"
+        id="catalog"
+    >
+
+        <div class="section-top">
+
+            <div>
+
+                <div class="eyebrow">
+                    LAPTOP COLLECTION
+                </div>
+
+                <h2 class="section-title">
+                    Find your
+                    <span>machine.</span>
+                </h2>
+
+            </div>
+
+            <p class="section-description">
+                Search through detailed laptop specifications,
+                compare models and open the complete product
+                information.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH + SORT -->
+
+        <div class="control-panel glass">
+
+            <div class="search">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+                <input
+                    id="search"
+                    type="text"
+                    placeholder="Search MacBook, ROG, XPS, ThinkPad..."
+                >
+
+            </div>
+
+
+            <select id="priceFilter">
+
+                <option value="default">
+                    Sort by
+                </option>
+
+                <option value="low">
+                    Price: Low → High
+                </option>
+
+                <option value="high">
+                    Price: High → Low
+                </option>
+
+            </select>
+
+
+            <select id="useFilter">
+
+                <option value="all">
+                    All purposes
+                </option>
+
+                <option value="work">
+                    Work
+                </option>
+
+                <option value="gaming">
+                    Gaming
+                </option>
+
+                <option value="creative">
+                    Creative
+                </option>
+
+                <option value="student">
+                    Student
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- BRAND BUTTONS -->
+
+        <div class="brands">
+
+            <button
+                class="brand-btn active"
+                data-brand="all"
+            >
+                All
+            </button>
+
+            <button
+                class="brand-btn"
+                data-brand="Apple"
+            >
+                Apple
+            </button>
+
+            <button
+                class="brand-btn"
+                data-brand="ASUS"
+            >
+                ASUS
+            </button>
+
+            <button
+                class="brand-btn"
+                data-brand="Dell"
+            >
+                Dell
+            </button>
+
+            <button
+                class="brand-btn"
+                data-brand="Lenovo"
+            >
+                Lenovo
+            </button>
+
+            <button
+                class="brand-btn"
+                data-brand="HP"
+            >
+                HP
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <div
+            class="products"
+            id="products"
+        ></div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PRODUCT MODAL
+    ====================================================== -->
+
+    <div
+        class="modal"
+        id="productModal"
+    >
+
+        <div class="modal-box glass">
+
+            <button
+                class="close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+
+            <div class="modal-grid">
+
+                <div class="modal-image">
+
+                    <img
+                        id="modalImage"
+                        src=""
+                        alt=""
+                    >
+
+                </div>
+
+
+                <div class="modal-info">
+
+                    <div
+                        class="modal-brand"
+                        id="modalBrand"
+                    ></div>
+
+                    <h2
+                        class="modal-title"
+                        id="modalTitle"
+                    ></h2>
+
+                    <p
+                        class="modal-description"
+                        id="modalDescription"
+                    ></p>
+
+
+                    <div
+                        class="spec-list"
+                        id="modalSpecs"
+                    ></div>
+
+
+                    <div class="modal-footer">
+
+                        <div
+                            class="modal-price"
+                            id="modalPrice"
+                        ></div>
+
+                        <a
+                            id="officialLink"
+                            class="official"
+                            href="#"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Official Specs ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         COMPARE BAR
+    ====================================================== -->
+
+    <div
+        class="compare-bar glass"
+        id="compareBar"
+    >
+
+        <div
+            class="compare-items"
+            id="compareItems"
+        ></div>
+
+        <button
+            class="compare-button"
+            onclick="openCompare()"
+        >
+            Compare
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         COMPARE MODAL
+    ====================================================== -->
+
+    <div
+        class="modal"
+        id="compareModal"
+    >
+
+        <div class="comparison glass">
+
+            <button
+                class="close"
+                onclick="closeCompare()"
+            >
+                ×
+            </button>
+
+            <h2>
+                Compare laptops
+            </h2>
+
+            <div id="comparisonContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div>
+            <strong style="color:white">
+                LUXE
+            </strong>
+        </div>
+
+        <div>
+            Premium laptop information platform
+        </div>
+
+        <div>
+            © 2026 LUXE
+        </div>
+
+    </footer>
+
+
+
+<script>
+
+/* ============================================================
+   LAPTOP DATABASE
+
+   Yangi laptop qo'shish uchun shu massivga yangi object qo'shasiz.
+============================================================ */
+
+const laptops = [
+
+    {
+        id: 1,
+
+        brand: "Apple",
+
+        name: "MacBook Pro 16 M4 Max",
+
+        purpose: ["work", "creative"],
+
+        price: 3499,
+
+        image:
+        "https://images.unsplash.com/photo-1517336714739-489689fd1ca8?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "Professional foydalanuvchilar uchun kuchli MacBook. Video montaj, dasturlash, 3D, fotografiya va boshqa og‘ir vazifalar uchun mo‘ljallangan.",
+
+        specs: {
+
+            "Processor":
+            "Apple M4 Max",
+
+            "GPU":
+            "40-core GPU",
+
+            "RAM":
+            "48 GB unified memory",
+
+            "Storage":
+            "1 TB SSD",
+
+            "Display":
+            "16.2″ Liquid Retina XDR",
+
+            "Resolution":
+            "3456 × 2234",
+
+            "Refresh rate":
+            "Up to 120 Hz",
+
+            "OS":
+            "macOS",
+
+            "Battery":
+            "Up to 24 hours",
+
+            "Weight":
+            "≈ 2.14 kg"
+
+        },
+
+        official:
+        "https://support.apple.com/en-al/121554"
+    },
+
+
+    {
+        id: 2,
+
+        brand: "ASUS",
+
+        name: "ROG Zephyrus G16 2025",
+
+        purpose: ["gaming", "creative"],
+
+        price: 2599,
+
+        image:
+        "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "Yuqori darajadagi gaming va kreativ ishlar uchun ishlab chiqilgan premium ASUS laptop. OLED 240Hz ekran va RTX grafikasi bilan.",
+
+        specs: {
+
+            "Processor":
+            "Intel Core Ultra 9 285H",
+
+            "GPU":
+            "NVIDIA RTX 5070 Ti 12GB",
+
+            "RAM":
+            "32 GB LPDDR5X",
+
+            "Storage":
+            "1 TB PCIe 4.0 SSD",
+
+            "Display":
+            "16″ 2.5K OLED",
+
+            "Resolution":
+            "2560 × 1600",
+
+            "Refresh rate":
+            "240 Hz",
+
+            "OS":
+            "Windows 11",
+
+            "Wi-Fi":
+            "Wi-Fi 7",
+
+            "Weight":
+            "≈ 1.95 kg"
+
+        },
+
+        official:
+        "https://rog.asus.com/us/laptops/rog-zephyrus/rog-zephyrus-g16-2025-gu605/spec/"
+    },
+
+
+    {
+        id: 3,
+
+        brand: "Dell",
+
+        name: "Dell XPS 16",
+
+        purpose: ["work", "creative"],
+
+        price: 2299,
+
+        image:
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "Minimalistik premium korpus, katta ekran va kuchli konfiguratsiyaga ega Dell XPS oilasidagi professional laptop.",
+
+        specs: {
+
+            "Processor":
+            "Intel Core Ultra",
+
+            "GPU":
+            "NVIDIA RTX / Intel Arc",
+
+            "RAM":
+            "Up to 64 GB",
+
+            "Storage":
+            "Up to 4 TB SSD",
+
+            "Display":
+            "16.3″ OLED option",
+
+            "Resolution":
+            "3840 × 2400 option",
+
+            "Refresh rate":
+            "Up to 120 Hz",
+
+            "OS":
+            "Windows 11",
+
+            "Ports":
+            "USB-C / Thunderbolt",
+
+            "Weight":
+            "≈ 2 kg+"
+
+        },
+
+        official:
+        "https://www.dell.com/en-us/shop/dell-laptops-and-2-in-1-pcs/scr/laptops"
+    },
+
+
+    {
+        id: 4,
+
+        brand: "Lenovo",
+
+        name: "ThinkPad X1 Carbon",
+
+        purpose: ["work", "student"],
+
+        price: 1899,
+
+        image:
+        "https://images.unsplash.com/photo-1484788984921-03950022c9ef?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "Biznes va professional ish uchun mashhur ThinkPad liniyasi. Yengil korpus, klaviatura va biznesga yo‘naltirilgan funksiyalar.",
+
+        specs: {
+
+            "Processor":
+            "Intel Core Ultra",
+
+            "GPU":
+            "Intel integrated graphics",
+
+            "RAM":
+            "Up to 64 GB",
+
+            "Storage":
+            "Up to 2 TB SSD",
+
+            "Display":
+            "14″ display options",
+
+            "Resolution":
+            "Up to 2.8K",
+
+            "OS":
+            "Windows 11",
+
+            "Keyboard":
+            "ThinkPad keyboard",
+
+            "Security":
+            "Business security features",
+
+            "Weight":
+            "≈ 1.1 kg"
+
+        },
+
+        official:
+        "https://www.lenovo.com/us/en/c/laptops/thinkpad/thinkpad-x1/"
+    },
+
+
+    {
+        id: 5,
+
+        brand: "HP",
+
+        name: "Spectre x360 16",
+
+        purpose: ["work", "creative", "student"],
+
+        price: 1699,
+
+        image:
+        "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "2-in-1 premium HP laptop. OLED touchscreen, zamonaviy korpus va kuchli konfiguratsiyalar bilan.",
+
+        specs: {
+
+            "Processor":
+            "Intel Core Ultra",
+
+            "GPU":
+            "Intel Arc / RTX 4050",
+
+            "RAM":
+            "16–32 GB",
+
+            "Storage":
+            "512 GB–2 TB SSD",
+
+            "Display":
+            "16″ OLED Touch",
+
+            "Resolution":
+            "2880 × 1800",
+
+            "Refresh rate":
+            "48–120 Hz",
+
+            "OS":
+            "Windows 11",
+
+            "Design":
+            "360° Convertible",
+
+            "Weight":
+            "≈ 2 kg"
+
+        },
+
+        official:
+        "https://support.hp.com/"
+    },
+
+
+    {
+        id: 6,
+
+        brand: "Apple",
+
+        name: "MacBook Air 15 M3",
+
+        purpose: ["student", "work"],
+
+        price: 1299,
+
+        image:
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "Yengil, jim va uzoq batareya vaqtiga ega MacBook. O‘qish, ofis ishlari va kundalik foydalanish uchun qulay.",
+
+        specs: {
+
+            "Processor":
+            "Apple M3",
+
+            "GPU":
+            "10-core GPU option",
+
+            "RAM":
+            "8–24 GB",
+
+            "Storage":
+            "256 GB–2 TB SSD",
+
+            "Display":
+            "15.3″ Liquid Retina",
+
+            "Resolution":
+            "2880 × 1864",
+
+            "Refresh rate":
+            "60 Hz",
+
+            "OS":
+            "macOS",
+
+            "Battery":
+            "Up to 18 hours",
+
+            "Weight":
+            "≈ 1.51 kg"
+
+        },
+
+        official:
+        "https://www.apple.com/macbook-air/"
+    }
+
+];
+
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+let currentBrand = "all";
+
+let favorites =
+    JSON.parse(
+        localStorage.getItem("luxeFavorites")
+    ) || [];
+
+let compareList = [];
+
+
+/* ============================================================
+   ELEMENTS
+============================================================ */
+
+const products =
+    document.getElementById("products");
+
+const search =
+    document.getElementById("search");
+
+const priceFilter =
+    document.getElementById("priceFilter");
+
+const useFilter =
+    document.getElementById("useFilter");
+
+const favoriteCount =
+    document.getElementById("favoriteCount");
+
+
+/* ============================================================
+   RENDER
+============================================================ */
+
+function render() {
+
+    let result =
+        laptops.filter(laptop => {
+
+            const searchText =
+                search.value
+                    .toLowerCase()
+                    .trim();
+
+            const matchesSearch =
+                laptop.name
+                    .toLowerCase()
+                    .includes(searchText)
+
+                ||
+
+                laptop.brand
+                    .toLowerCase()
+                    .includes(searchText)
+
+                ||
+
+                laptop.specs.Processor
+                    .toLowerCase()
+                    .includes(searchText);
+
+            const matchesBrand =
+                currentBrand === "all"
+                ||
+                laptop.brand === currentBrand;
+
+            const matchesPurpose =
+                useFilter.value === "all"
+                ||
+                laptop.purpose.includes(
+                    useFilter.value
+                );
+
+            return (
+                matchesSearch &&
+                matchesBrand &&
+                matchesPurpose
+            );
+
+        });
+
+
+    /* SORT */
+
+    if (priceFilter.value === "low") {
+
+        result.sort(
+            (a,b) =>
+                a.price - b.price
+        );
+
+    }
+
+    if (priceFilter.value === "high") {
+
+        result.sort(
+            (a,b) =>
+                b.price - a.price
+        );
+
+    }
+
+
+    products.innerHTML = "";
+
+
+    if (!result.length) {
+
+        products.innerHTML = `
+
+            <div class="empty">
+
+                <h3>
+                    Laptop topilmadi
+                </h3>
+
+                <p>
+                    Qidiruv so‘zini yoki filterlarni
+                    o‘zgartirib ko‘ring.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    result.forEach(laptop => {
+
+        const isFavorite =
+            favorites.includes(laptop.id);
+
+
+        products.innerHTML += `
+
+            <article class="product">
+
+                <div class="product-image">
+
+                    <button
+                        class="favorite ${
+                            isFavorite
+                                ? "active"
+                                : ""
+                        }"
+                        onclick="
+                            toggleFavorite(
+                                ${laptop.id}
+                            )
+                        "
+                    >
+                        ♥
+                    </button>
+
+                    <img
+                        src="${laptop.image}"
+                        alt="${laptop.name}"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="product-body">
+
+                    <div class="product-brand">
+                        ${laptop.brand}
+                    </div>
+
+                    <h3 class="product-name">
+                        ${laptop.name}
+                    </h3>
+
+                    <p class="product-description">
+                        ${laptop.description}
+                    </p>
+
+
+                    <div class="quick-specs">
+
+                        <div class="quick-spec">
+
+                            CPU
+
+                            <strong>
+                                ${laptop.specs.Processor}
+                            </strong>
+
+                        </div>
+
+                        <div class="quick-spec">
+
+                            GPU
+
+                            <strong>
+                                ${laptop.specs.GPU}
+                            </strong>
+
+                        </div>
+
+                        <div class="quick-spec">
+
+                            RAM
+
+                            <strong>
+                                ${laptop.specs.RAM}
+                            </strong>
+
+                        </div>
+
+                        <div class="quick-spec">
+
+                            Display
+
+                            <strong>
+                                ${laptop.specs.Display}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-bottom">
+
+                        <div class="price">
+                            $${laptop.price.toLocaleString()}
+                        </div>
+
+                        <button
+                            class="details"
+                            onclick="
+                                openProduct(
+                                    ${laptop.id}
+                                )
+                            "
+                        >
+                            View details →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    });
+
+}
+
+
+/* ============================================================
+   SEARCH
+============================================================ */
+
+search.addEventListener(
+    "input",
+    render
+);
+
+priceFilter.addEventListener(
+    "change",
+    render
+);
+
+useFilter.addEventListener(
+    "change",
+    render
+);
+
+
+/* ============================================================
+   BRAND FILTER
+============================================================ */
+
+document
+    .querySelectorAll(".brand-btn")
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                document
+                    .querySelectorAll(
+                        ".brand-btn"
+                    )
+                    .forEach(btn =>
+                        btn.classList.remove(
+                            "active"
+                        )
+                    );
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                currentBrand =
+                    button.dataset.brand;
+
+
+                render();
+
+            }
+        );
+
+    });
+
+
+/* ============================================================
+   FAVORITES
+============================================================ */
+
+function toggleFavorite(id) {
+
+    if (
+        favorites.includes(id)
+    ) {
+
+        favorites =
+            favorites.filter(
+                item => item !== id
+            );
+
+    } else {
+
+        favorites.push(id);
+
+    }
+
+
+    localStorage.setItem(
+        "luxeFavorites",
+        JSON.stringify(favorites)
+    );
+
+
+    updateFavoriteCount();
+
+    render();
+
+}
+
+
+function updateFavoriteCount() {
+
+    favoriteCount.textContent =
+        favorites.length;
+
+}
+
+
+function showFavorites() {
+
+    if (!favorites.length) {
+
+        alert(
+            "Hozircha sevimli laptoplaringiz yo‘q."
+        );
+
+        return;
+    }
+
+
+    currentBrand = "all";
+
+    useFilter.value = "all";
+
+    priceFilter.value = "default";
+
+    search.value = "";
+
+
+    document
+        .querySelectorAll(
+            ".brand-btn"
+        )
+        .forEach(btn =>
+            btn.classList.remove(
+                "active"
+            )
+        );
+
+    document
+        .querySelector(
+            '[data-brand="all"]'
+        )
+        .classList.add("active");
+
+
+    products.innerHTML = "";
+
+
+    laptops
+        .filter(
+            laptop =>
+                favorites.includes(
+                    laptop.id
+                )
+        )
+        .forEach(
+            laptop => {
+
+                const oldSearch =
+                    search.value;
+
+                search.value =
+                    laptop.name;
+
+                render();
+
+                search.value =
+                    oldSearch;
+
+            }
+        );
+
+    document
+        .getElementById("catalog")
+        .scrollIntoView();
+
+}
+
+
+/* ============================================================
+   PRODUCT DETAILS
+============================================================ */
+
+function openProduct(id) {
+
+    const laptop =
+        laptops.find(
+            item => item.id === id
+        );
+
+
+    if (!laptop) return;
+
+
+    document.getElementById(
+        "modalImage"
+    ).src = laptop.image;
+
+
+    document.getElementById(
+        "modalBrand"
+    ).textContent =
+        laptop.brand;
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        laptop.name;
+
+
+    document.getElementById(
+        "modalDescription"
+    ).textContent =
+        laptop.description;
+
+
+    document.getElementById(
+        "modalPrice"
+    ).textContent =
+        "$" +
+        laptop.price.toLocaleString();
+
+
+    document.getElementById(
+        "officialLink"
+    ).href =
+        laptop.official;
+
+
+    const specContainer =
+        document.getElementById(
+            "modalSpecs"
+        );
+
+
+    specContainer.innerHTML = "";
+
+
+    Object.entries(
+        laptop.specs
+    ).forEach(
+        ([key,value]) => {
+
+            specContainer.innerHTML += `
+
+                <div class="spec-item">
+
+                    <span>
+                        ${key}
+                    </span>
+
+                    <strong>
+                        ${value}
+                    </strong>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    document
+        .getElementById(
+            "productModal"
+        )
+        .classList.add("show");
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function closeModal() {
+
+    document
+        .getElementById(
+            "productModal"
+        )
+        .classList.remove("show");
+
+
+    document.body.style.overflow =
+        "";
+}
+
+
+/* ============================================================
+   COMPARE
+============================================================ */
+
+function addToCompare(id) {
+
+    if (
+        compareList.includes(id)
+    ) {
+
+        compareList =
+            compareList.filter(
+                item => item !== id
+            );
+
+    } else {
+
+        if (compareList.length >= 3) {
+
+            alert(
+                "Bir vaqtning o‘zida 3 tagacha laptopni solishtirish mumkin."
+            );
+
+            return;
+        }
+
+        compareList.push(id);
+
+    }
+
+
+    updateCompareBar();
+
+}
+
+
+function updateCompareBar() {
+
+    const bar =
+        document.getElementById(
+            "compareBar"
+        );
+
+    const items =
+        document.getElementById(
+            "compareItems"
+        );
+
+
+    if (!compareList.length) {
+
+        bar.classList.remove("show");
+
+        return;
+    }
+
+
+    bar.classList.add("show");
+
+
+    items.innerHTML =
+        compareList
+            .map(id => {
+
+                const laptop =
+                    laptops.find(
+                        item =>
+                            item.id === id
+                    );
+
+                return `
+                    <div class="compare-item">
+                        ${laptop.name}
+                    </div>
+                `;
+
+            })
+            .join("");
+
+}
+
+
+/* ============================================================
+   COMPARE WINDOW
+============================================================ */
+
+function openCompare() {
+
+    if (compareList.length < 2) {
+
+        alert(
+            "Taqqoslash uchun kamida 2 ta laptop kerak."
+        );
+
+        return;
+    }
+
+
+    const selected =
+        compareList.map(
+            id =>
+                laptops.find(
+                    laptop =>
+                        laptop.id === id
+                )
+        );
+
+
+    const allSpecs =
+        new Set();
+
+
+    selected.forEach(
+        laptop => {
+
+            Object.keys(
+                laptop.specs
+            ).forEach(
+                spec =>
+                    allSpecs.add(spec)
+            );
+
+        }
+    );
+
+
+    let html = `
+
+        <table class="comparison-table">
+
+            <tr>
+
+                <th>
+                    Specification
+                </th>
+
+                ${selected
+                    .map(
+                        laptop =>
+                            `<th>
+                                ${laptop.name}
+                            </th>`
+                    )
+                    .join("")
+                }
+
+            </tr>
+
+    `;
+
+
+    allSpecs.forEach(
+        spec => {
+
+            html += `
+
+                <tr>
+
+                    <td>
+                        ${spec}
+                    </td>
+
+                    ${selected
+                        .map(
+                            laptop =>
+                                `<td>
+                                    ${
+                                        laptop
+                                            .specs[
+                                                spec
+                                            ]
+                                        ||
+                                        "—"
+                                    }
+                                </td>`
+                        )
+                        .join("")
+                    }
+
+                </tr>
+
+            `;
+
+        }
+    );
+
+
+    html += "</table>";
+
+
+    document.getElementById(
+        "comparisonContent"
+    ).innerHTML = html;
+
+
+    document
+        .getElementById(
+            "compareModal"
+        )
+        .classList.add("show");
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function closeCompare() {
+
+    document
+        .getElementById(
+            "compareModal"
+        )
+        .classList.remove("show");
+
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+/* ============================================================
+   KEYBOARD
+============================================================ */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Escape") {
+
+            closeModal();
+            closeCompare();
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   INITIALIZE
+============================================================ */
+
+updateFavoriteCount();
+
+render();
+
+</script>
+
+</body>
+</html>
